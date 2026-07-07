@@ -130,6 +130,10 @@ const BULL = { r: 4, speed: 640, life: 1.4, dmg: 25, cd: 150, max: 6 };
 const MATCH = { duration: 180 };
 const STATE_HZ = 20, STATE_MS = 1000 / STATE_HZ, RENDER_DELAY = 100;
 const COL_ME = '#0ff', COL_EN = '#f3f', COL_THRUST = '#ff9020';
+// 分享链接基准：线上 https 用当前地址，本地 file/localhost 回退到云端 Pages
+const SHARE_BASE = (location.protocol === 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname))
+  ? location.origin + location.pathname
+  : 'https://mohenwu123.github.io/neon-duel/';
 
 // ---------- 工具 ----------
 const $ = id => document.getElementById(id);
@@ -905,7 +909,7 @@ function setScreen(name) {
 }
 
 function showWaiting(rid) {
-  const url = location.origin + location.pathname + '?room=' + rid;
+  const url = SHARE_BASE + '?room=' + rid;
   $('roomLink').textContent = url;
   $('roomCode').textContent = '房间号: ' + rid;
 }
